@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Squares with four nonzero digits in an odd prime base},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Squares with four nonzero digits}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\bit}{\ell}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{NUMBER THEORY}\hfill 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Squares with four nonzero digits\\in an odd prime base\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+We prove that only finitely many positive integers coprime to $3$ have a square with exactly four nonzero ternary digits. This answers Question~11 of Moscariello. Together with results of Corvaja--Zannier and Moscariello it completes the finiteness classification for squares with a prescribed number of nonzero digits at least three.
+More generally, for an odd prime base $p$ and a prescribed units digit that is a nonzero integer square, we describe the roots up to finitely many exceptions. They form an explicit finite union of geometric progressions translated by the same integer. In base five the only infinite family needed is $2+2\cdot5^t$. We use the classical $p$-adic Subspace Theorem, an asymmetric Pad\'e approximation, and an elementary classification of polynomial squares. The finiteness argument is ineffective.
+
+\section{The question and the classification}
+Write $w_p(n)$ for the number of nonzero digits of a nonnegative integer $n$ in base $p$. Moscariello \cite[Theorem~10 and Question~11]{mos} asked whether there are infinitely many squares prime to $3$ with exactly four nonzero ternary digits. The corresponding sequence of positive roots is \href{https://oeis.org/A336797}{OEIS A336797} \cite{oeis}.
+
+\begin{theorem}\label{tern}
+Only finitely many positive integers $Y$ satisfy $3\nmid Y$ and $w_3(Y^2)=4$.
+\end{theorem}
+
+The ten roots $7,14,16,17,26,35,47,68,350,3788$ in \cite{mos} belong to this set. We do not determine whether the list is complete.
+
+\begin{theorem}\label{prime}
+Let $p$ be an odd prime and $a$ a positive integer with $a^2<p$. Apart from finitely many exceptions, the positive integers $Y$ satisfying
+\[
+ Y^2\equiv a^2\pmod p,\qquad w_p(Y^2)=4
+\]
+are exactly
+\[
+ Y=a+b p^t,\qquad t\ge2,\qquad 1\le b<p,
+\]
+where exactly one of $b^2$ and $2ab$ exceeds $p$. In particular the number of such roots up to $X$ is
+\[
+ \left|\left\lfloor\sqrt{p-1}\right\rfloor-
+ \left\lfloor\frac{p-1}{2a}\right\rfloor\right|\,\log_p X+O_{p,a}(1).
+\]
+\end{theorem}
+
+For $p=3$ every unit square ends in $1$. Both floors equal one, so Theorem~\ref{prime} implies Theorem~\ref{tern}. For $p=5$ the possible units digits are $1$ and $4$. The first gives no family and the second gives only $b=2$. Thus the number of positive $Y\le X$ prime to $5$ with $w_5(Y^2)=4$ is $\log_5 X+O(1)$. For clarity, the condition on $a^2$ is an equality of ordinary integers with the units digit. For larger primes a quadratic residue digit need not itself be a square in $\Z$.
+
+\begin{corollary}
+Let $g\ge2$ and $k\ge3$ be integers. There are finitely many perfect squares $n$ such that $g\nmid n$ and $w_g(n)=k$ if and only if
+\[
+ (g,k)\in\{(2,4),(3,4)\}.
+\]
+\end{corollary}
+\begin{proof}
+For $(2,4)$ this follows from Corvaja and Zannier \cite[Proposition~1.2]{cz}. Theorem~\ref{tern} handles $(3,4)$. In every other case Moscariello's Theorem~10 \cite{mos} gives infinitely many such squares.
+\end{proof}
+
+\subsection{Relation to previous work}
+The proof follows the strategy of Corvaja and Zannier \cite[Proposition~1.2 and Remark~1.4]{cz} for four binary digits. In Remark~1.4(i) they already suggest extending their method to fixed rational coefficients with constant term $1$. Remark~1.4(iii) and its footnote highlight the difficulty posed in base three by a possible lowest digit $2$. A square prime to three necessarily ends in $1$. More generally a square constant digit $a^2$ allows us to keep the Pad\'e approximants rational after dividing by $a^2$. We also retain the particular integer as the value at $1$ of a polynomial recovered from an infinite subsequence. Theorem~1.1 of \cite{nair} requires coprimality of the power exponent with $\varphi(\ell^n)$ for primes $\ell$ dividing the base. This fails for exponent two and any odd prime base.
+
+\section{Two reductions}\label{reductions}
+Suppose infinitely many roots in Theorem~\ref{prime} lie outside the asserted list. Pass to an infinite sequence with fixed digits $A,B,C\in\{1,\ldots,p-1\}$, strictly increasing $v$, and
+\begin{equation}\label{digits}
+ Y^2=a^2+A p^x+B p^u+C p^v,\qquad 0<x<u<v.
+\end{equation}
+We have $p\nmid Y$ and $Y=p^{v/2+O(1)}$. All subsequences below are infinite. Use $|p|_p=p^{-1}$ and the usual absolute value at $\infty$.
+
+\begin{lemma}\label{approx}
+Suppose that, for one fixed $\nu\in\{\infty,p\}$ and some fixed $\eta>0$, there are approximations along a subsequence
+\[
+ \left|Y-\sum_{j=1}^r\gamma_j p^{e_j}\right|_\nu
+ \le p^{-\eta v}\begin{cases}1&\nu=\infty,\\Y^{-1}&\nu=p.\end{cases}
+\]
+Here $r\ge1$ and the algebraic coefficients $\gamma_j$ at the chosen place are fixed. The integer exponents may vary with $|e_j|\le Kv$ for fixed $K\ge1$. On a further subsequence $Y$ is a fixed rational linear combination of these powers.
+\end{lemma}
+\begin{proof}
+Use Schlickewei's Subspace Theorem in the rational integer form of \cite[Theorem~2.3]{bilu}. In dimension $r+1$, take
+$z=(Y,p^{e_1},\ldots,p^{e_r})$. At $\nu$ use the linear forms
+\[
+ Z_0-\sum_j\gamma_j Z_j,\quad Z_1,\ldots,Z_r
+\]
+and at the other place use all the coordinate forms. Each system is linearly independent. In the product of the absolute values, every power of $p$ cancels and $|Y|_p=1$. The product is at most $p^{-\eta v}$. Multiplication of the vector by $p^{-\min(0,e_1,\ldots,e_r)}$ preserves this product and gives integers of maximum absolute value at most $p^{(2K+2)v}$. The theorem applies with $\epsilon=\eta/(2K+3)$.
+
+A fixed nonzero rational relation holds on a subsequence. If it involves $Y$, we are done. Otherwise solve it for one of the powers and substitute in the approximation. The error stays unchanged and the coefficients remain fixed algebraic numbers. Induction on the number of terms finishes the proof, since an empty sum cannot give the approximation.
+\end{proof}
+
+\begin{lemma}\label{lift}
+If $Y=\sum_{j=1}^r q_j p^{e_j}$ on a subsequence, with fixed $r$ and rational $q_j$, then for each member of a further subsequence there is a nonconstant $P\in\Z[X]$, with $P(0)\ne0$ and $P(1)=Y$, such that
+\begin{equation}\label{poly}
+ P(X)^2=a^2X^{d_0}+A p^x X^{d_1}+B p^u X^{d_2}+C p^v X^{d_3}
+\end{equation}
+for nonnegative integers $d_i$. Coincident degrees are allowed. The sum of $w_p$ over the coefficients of $P^2$ equals four.
+\end{lemma}
+\begin{proof}
+Square the rational expression, subtract \eqref{digits} and clear the fixed denominators. Keeping the terms labelled gives an identity $\sum_i c_i p^{E_i}=0$ with nonzero fixed integral $c_i$. The exponents are $e_j+e_k$ and $0,x,u,v$. Pass to a subsequence with a fixed weak ordering of the finitely many exponents and each consecutive gap constant or tending to infinity. Group consecutive terms linked by constant gaps.
+
+Every group sums to zero separately. Divide by the power at the bottom of the highest group. The terms of that group sum to a fixed integer, while the other groups tend to zero in the ordinary absolute value. The integer must vanish. Remove that group and repeat.
+
+Choose two members of the subsequence, marking the later one by primes. The increments $E_i'-E_i$ agree within a group. Multiplying the $i$th term of the identity by $X^{E_i'-E_i}$ therefore preserves zero in the Laurent polynomial ring. With $P_0=\sum_j q_j p^{e_j}X^{e_j'-e_j}$ we obtain
+\[
+ P_0^2=a^2+A p^x X^{x'-x}+B p^u X^{u'-u}+C p^v X^{v'-v}.
+\]
+There are at least two degrees since $v'>v$. Multiply $P_0$ by a monomial so its least exponent becomes zero. All coefficients on the right are positive, so after shifting that side by twice the same amount every exponent is nonnegative. The resulting $P$ has integer coefficients by Gauss's lemma. Indeed a prime dividing the least common denominator would make the square of the cleared polynomial zero modulo that prime and hence make every cleared coefficient zero modulo it, a contradiction.
+
+Evaluation at $1$ gives $P(1)=Y$. At any fixed degree of its square the contributing digits have distinct positions among $0,x,u,v$. They cause no carries, so the sum of the four digit counts is preserved.
+\end{proof}
+
+\section{Polynomial squares with at most four terms}\label{algebra}
+\begin{lemma}\label{binomial}
+If $P$ satisfies Lemma~\ref{lift}, then $P=U+V X^D$ for positive integers $U,V,D$. Moreover $Y$ is in the list of Theorem~\ref{prime} whenever $Y>p^2$.
+\end{lemma}
+\begin{proof}
+The polynomial $P^2$ is positive on the positive real axis. As $P(1)>0$, both the constant and the leading coefficient of $P$ are positive. Write $D=\deg P$. If $P$ has interior monomials, let $i,j$ be their least and greatest exponents. The four coefficients of $P^2$ at degrees $0,i,D+j,2D$ are all nonzero, hence positive. In particular the coefficients of $P$ at $i$ and $j$ are positive. No other degree can occur in $P^2$.
+
+Through degree $D$ the formal square root thus gives, for some $\lambda>0$,
+\[
+ P(X)\equiv P(0)(1+\lambda X^i)^{1/2}\pmod{X^{D+1}}.
+\]
+Every coefficient at a multiple of $i$ through $D$ is nonzero and all other coefficients vanish. Thus $D=si$ for $s\ge2$ and $j=(s-1)i$. The binomial coefficients at indices $s-1$ and $s$ have opposite signs, contrary to positivity at $j$ and $D$. This proves the binomial assertion.
+
+The three coefficients $U^2,2UV,V^2$ have a total of four nonzero digits. Exactly one is prime to $p$, since the digit of position zero in \eqref{poly} occurs in precisely one coefficient. Interchanging $U,V$ if necessary, write $p\nmid U$ and $V=b p^t$ with $p\nmid b$ and $t\ge1$. Thus
+\begin{equation}\label{three}
+ w_p(U^2)+w_p(2Ub)+w_p(b^2)=4,\qquad U^2\equiv a^2\pmod p.
+\end{equation}
+All three arguments in \eqref{three} are prime to $p$. At least two have just one digit, hence are less than $p$. If $U^2$ has one digit then $U^2=a^2$. Otherwise $2Ub<p$ forces $U<p/2$. As $a<p/2$ and $U\equiv\pm a\pmod p$, again $U=a$.
+
+At least one of $b^2,2ab$ is below $p$, so $b<p$. Now both are positive and smaller than $p^2$. They are prime to $p$, so \eqref{three} requires exactly one to exceed $p$. If $t=1$ then $Y=a+bp<p^2$. This proves the lemma.
+\end{proof}
+
+Conversely, for such $a,b$ and $t\ge2$ the three parts of
+\[
+ (a+b p^t)^2=a^2+2ab p^t+b^2p^{2t}
+\]
+have disjoint digit positions and the required total weight. The allowed $b$ are exactly the positive integers lying above the smaller and at most the larger of $\lfloor\sqrt{p-1}\rfloor$ and $\lfloor(p-1)/(2a)\rfloor$. Distinct pairs $(b,t)$ give different integers, since $t$ is the $p$-adic order of $Y-a$. This proves the count once infinitude outside the list has been excluded.
+
+\paragraph{A second proof of the obstruction at $p=3$.}
+This is the route used in the accompanying Lean verification. If there are interior terms, each of the four forced slots has one ternary digit and the slot $2i$ is absent, since $i<2i<D+j$. Modulo two the latter coefficient is the square of the coefficient at $i$ in $P$. Thus that coefficient is even and the slot at $i$ in $P^2$ is divisible by four. A nonzero integer of absolute ternary weight one is $\pm3^r$ or $\pm2\cdot3^r$, giving a contradiction. For a binomial at least two of $U^2,2UV,V^2$ have weight one. A square of weight one is a power of three and an even term of weight one is twice such a power. It follows that $|U|,|V|$ are both powers of three. All three weights would be one.
+
+\section{The separated exponent ranges}\label{separated}
+Return to the sequence of exceptions in \eqref{digits}. By Lemmas~\ref{approx}--\ref{binomial}, no infinite subsequence can satisfy the estimate of Lemma~\ref{approx}. Pass to a subsequence on which $x/v$ and $u/v$ have limits.
+
+First suppose $u\le(1-\delta)v$ for some fixed $\delta>0$. Fix $\rho=v\bmod2$ along a further subsequence. In the ordinary absolute value write
+\[
+ Y=p^{(v-\rho)/2}\sqrt{C p^\rho}
+ \left(1+\frac{a^2+A p^x+B p^u}{C p^v}\right)^{1/2}.
+\]
+Truncating the binomial expansion through a fixed degree $L>2/\delta$ gives an error $O(p^{v/2-(L+1)\delta v})$. Expansion of the finitely many powers gives precisely the form of Lemma~\ref{approx}, a contradiction.
+
+Next suppose $x\ge\delta v$ for fixed $\delta>0$. Choose a sign $\sigma=\pm1$ with $\sigma Y\equiv a\pmod p$ and keep it fixed on a subsequence. In $\mathbb Q_p$ we have
+\[
+ \sigma Y=a\left(1+\frac{A p^x+B p^u+C p^v}{a^2}\right)^{1/2}.
+\]
+Here the series with constant term one converges, its coefficients are $p$-integral for odd $p$, and the sign selects the root congruent to $a$. Truncation at $L>2/\delta$ gives error at most $p^{-(L+1)x}$. Multiplying this error by $Y$ still gives an exponentially small bound, again a contradiction.
+
+We are left with $x=o(v)$ and $u/v\to1$. If $x$ is bounded on a subsequence fix $x$ and $\sigma$ there. Let $\alpha$ be the $p$-adic square root of $a^2+A p^x$ congruent to $a$ modulo $p$. The sum $\sigma Y+\alpha$ is a unit, so $|\sigma Y-\alpha|_p=p^{-u}$. Lemma~\ref{approx} with one constant term now applies. We may therefore assume
+\begin{equation}\label{close}
+ x\longrightarrow\infty,\qquad x=o(v),\qquad u/v\longrightarrow1.
+\end{equation}
+
+\section{The remaining range}\label{pade}
+For nonnegative integers $m,n$ define the asymmetric Pad\'e polynomials
+\begin{align*}
+ Q_{m,n}(T)&=\sum_{j=0}^n {m-1/2\choose j}{m+n-j\choose n-j}T^j,\\
+ P_{m,n}(T)&=\sum_{j=0}^m {n+1/2\choose j}{m+n-j\choose m-j}T^j.
+\end{align*}
+The remainder $Q_{m,n}(T)(1+T)^{1/2}-P_{m,n}(T)$ has order exactly $m+n+1$ at zero. To see this, observe that
+\[
+ Q_{m,n}(T)=[z^n](1+z)^{n+1/2}(1+(1+T)z)^{m-1/2}.
+\]
+Expansion first in $z$ and then in $T$, followed by Vandermonde's identity, gives the coefficient of $T^k$ in $Q_{m,n}(T)(1+T)^{1/2}$ as
+\[
+ \sum_{j=0}^n {m-1/2\choose j}{n+1/2\choose n-j}{j+1/2\choose k}
+ ={n+1/2\choose k}{m+n-k\choose n}.
+\]
+Indeed the last two factors in the summand multiply to
+$\binom{n+1/2}{k}\binom{n+1/2-k}{n-j}$.
+The answer agrees with $P_{m,n}$ through degree $m$, vanishes for $m<k\le m+n$, and is nonzero at $k=m+n+1$. The determinant of the pairs $(P_{m,n},Q_{m,n})$ and $(P_{m+1,n},Q_{m+1,n})$ is consequently a nonzero constant times $T^{m+n+1}$. Its order follows from the remainders and the nonzero constant terms of the denominators. Its degree is at most $m+n+1$.
+
+All coefficients of the polynomials are $p$-integral. In fact $4^{m+n}$ clears their denominators, by expanding half-integral powers via integral powers and
+\[
+ (1+T)^{-1/2}=\sum_{j\ge0}(-1)^j{2j\choose j}T^j/4^j .
+\]
+This also proves the integrality used in \Sref{separated}. After clearing denominators the coefficients have absolute values at most $\exp(O(m+n+1))$ by the same expansion and the usual bounds on binomial coefficients.
+
+Set
+\[
+ T=A p^x/a^2,\qquad
+ m=\left\lceil\frac{2u}{3x}\right\rceil,\qquad n=\left\lceil\frac{u}{3x}\right\rceil.
+\]
+With the sign as above, \eqref{digits} gives $|\sigma Y-a(1+T)^{1/2}|_p=p^{-u}$. For both $M=m$ and $M=m+1$ form the integers
+\[
+ I_M=(4a^2)^{M+n}\bigl(\sigma Y Q_{M,n}(T)-a P_{M,n}(T)\bigr).
+\]
+Since $(M+n+1)x\ge u$, the remainder $Q_{M,n}(T)(1+T)^{1/2}-P_{M,n}(T)$ has $p$-adic order at least $u$. Also $Q_{M,n}(T)$ is $p$-integral and the clearing factor is a $p$-adic unit. Hence $p^u$ divides each $I_M$. The determinant at $T\ne0$ shows that at least one is nonzero.
+
+On the other hand $M+n=O(v/x+1)=o(v)$ by \eqref{close}, while $\log_p T=x+O(1)$. The degrees of $Q$ and $P$ and their coefficient bounds give
+\[
+ |I_M|\le p^{\max(v/2+u/3,\,2u/3)+o(v)}
+       =p^{(5/6+o(1))v}<p^u
+\]
+for both choices of $M$ once $v$ is large. This is impossible for the nonzero integer. Every case has led to a contradiction, proving Theorem~\ref{prime} and thus Theorem~\ref{tern}.\hfill$\square$
+
+\section{Verification and scope}
+The proof above uses the classical Subspace Theorem and does not rely on a computer search. Its conclusion about base three is finiteness. Neither an explicit height bound for the exceptions nor their enumeration follows from this argument.
+
+The accompanying Lean~4 project proves Theorem~\ref{tern} in full by a second route, outlined in the appendix. Its final theorem \code{Q11.moscariello_question_11} uses Mathlib's definitions of a square and of base-three digits. The formal proof uses the rational $abc$ inequality and a Subspace Theorem from the arithmetic library \cite{ser}. The paper proof above uses neither of those formalizations. A separate small Lean project checks the ternary polynomial obstruction of \Sref{algebra} by parity. The proof of Theorem~\ref{prime} for general $p$ and of the corollary is on paper.
+
+\paragraph{Acknowledgements.}
+OpenAI Codex was used as a tool for mathematical exploration, literature searches, proof development, formal verification and preparation of the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{bilu}
+Y. Bilu, \emph{The many faces of the Subspace Theorem}, S\'eminaire Bourbaki, Expos\'e 967 (2006--2007).
+\href{https://arxiv.org/abs/0907.2098}{arXiv:0907.2098}, Theorem 2.3.
+\bibitem{cz}
+P. Corvaja and U. Zannier, \emph{Finiteness of odd perfect powers with four nonzero binary digits}, Ann. Inst. Fourier \textbf{63} (2013), 715--731.
+\href{https://doi.org/10.5802/aif.2774}{doi:10.5802/aif.2774}.
+\bibitem{mos}
+A. Moscariello, \emph{On sparse perfect powers}, Moscow J. Combin. Number Theory \textbf{10} (2021), 261--270.
+\href{https://doi.org/10.2140/moscow.2021.10.261}{doi:10.2140/moscow.2021.10.261}.
+Numbering follows \href{https://arxiv.org/pdf/2101.10415\#page=9}{arXiv:2101.10415}, pp.~8--9.
+\bibitem{nair}
+Darsana N, Parvathi S Nair and S. S. Rout, \emph{Perfect powers with few digits and $S$-unit coefficients}, preprint (2026).
+\href{https://arxiv.org/abs/2610.08310}{arXiv:2610.08310}, Theorem 1.1.
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A336797}{A336797}, accessed 26 December 2026.
+\bibitem{ser}
+L. Sernau, \emph{abc-lean}, Lean~4.36 edition of work by L. Alp\"oge, an anonymous collaborator and Claude (2026).
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16}{Source, revision \texttt{6b1a33c1a329}} and
+\href{https://math.mit.edu/~drew/abc-lean/}{A. V. Sutherland's verification report}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{How the Lean proof works}
+\label{formal}
+We give a guide to the second proof for readers checking the formal development. It does not evaluate the exceptional set. The file \file{Q11/Problem.lean} proves the equivalence with
+\[
+  Y^2=1+A+B+C,\qquad A=a3^x,\quad B=b3^u,\quad C=c3^v,
+  \qquad 0<x<u<v,\quad a,b,c\in\{1,2\}.
+\]
+It also verifies the ten examples. We reuse lower-case letters locally in this appendix.
+
+\paragraph{Gaps.}
+Cut between two successive positions $s<e$ to obtain $Y^2=L+3^e H$, with $L<3^{s+1}$ and $H<3^{v-e+1}$. On dividing by the gcd $G$ of the two summands the radical of the resulting coprime triple is at most $3LHY/G$. The rational $abc$ inequality with exponent $201/200$ gives $Y^{199}\ll(3LH)^{201}$. Since $Y^2\ge3^v$, this implies $402(e-s)\le203v+O(1)$. Thus for all large $v$,
+\[
+ 100x\le51v,\qquad 49v\le100u,\qquad 100(u-x)\le51v.
+\]
+
+\paragraph{Expansion at the units digit.}
+If $5x\ge v$ and $v\ge10000$, one can choose $d$ among
+$\lfloor .51v\rfloor+1$ and the next two shifts by $10$ and $20$ so neither $u$ nor $2x$ lies strictly between $d$ and $d+10$. Direct squaring gives
+\[
+ (8+4A+4B-A^2)^2\equiv (8Y)^2\pmod{3^{d+10}}.
+\]
+Delete either of $4B,-A^2$ whose exponent exceeds $d$, obtaining $P$. The two factors $P\pm8Y$ cannot both be divisible by 3. Both are smaller in absolute value than the modulus, hence $P^2=64Y^2$. The four resulting identities are ruled out in \file{Q11/Low.lean} by matching the lowest powers of three. For instance, if both terms remain, then with $D=4B-A^2$ the equation is $8AD+D^2=64C$. The lowest terms force $u=2x$ and $4b=a^2$, making $D=0$, a contradiction.
+
+\paragraph{Expansion at the leading digit.}
+If $5x<v$, put $k=\lfloor v/2\rfloor$, $\alpha=\sqrt{c3^{v-2k}}$, $\beta=b/(2\alpha)$, $m=\max(0,k-u)$, $j=k+m$, $n=u+m-k$ and $t=\lfloor v/50\rfloor$. With $W=Y3^m$, $D=3^j$, $Z=3^n$ the gap bounds give
+\[
+ 0<F=|W-\alpha D-\beta Z|\le3^{-t},\qquad 3^t Z\le D.
+\]
+Indeed $W^2-(\alpha D+\beta Z)^2=(1+A)3^{2m}-\beta^2 Z^2$. Its vanishing is excluded by comparing powers of three after multiplication by $4\alpha^2$. Each term on the right has absolute value at most $D/3^{t+1}$. The Subspace Theorem applied at infinity and above three gives finitely many nonzero rational relations $rW+sD+hZ=0$ covering these triples. For any one relation, $|(r\alpha+s)D+(r\beta+h)Z|=|r|F$. First divide by $D$ and then use $Z\ge1$. Along an unbounded sequence this forces $r\alpha+s=r\beta+h=0$, and $F>0$ then forces $r=0$. This is impossible. The formal proof in \file{Q11/Relations.lean} uses finite bounds instead of limits.
+
+The final declarations in \file{Q11.lean} have no additional hypotheses. The build checks their axiom lists against \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+\end{document}

@@ -1,0 +1,12 @@
+name = "FourTernaryDigits"
+version = "1.0.0"
+defaultTargets = ["Q11"]
+allowNonModules = true
+
+[[require]]
+name = "Arithmetic"
+git = "https://github.com/lsernau/abc-lean"
+rev = "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+
+[[lean_lib]]
+name = "Q11"

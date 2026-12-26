@@ -1,0 +1,14 @@
+Q11.moscariello_question_11 :
+  {n | IsSquare n ∧ ¬3 ∣ n ∧ (List.filter (fun x => decide (x ≠ 0)) (Nat.digits 3 n)).length = 4}.Finite
+Q11.finite_roots : {Y | ¬3 ∣ Y ∧ (List.filter (fun x => decide (x ≠ 0)) (Nat.digits 3 (Y ^ 2))).length = 4}.Finite
+'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.Bridge.exists_finite_subspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.known_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.quad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.low_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.high_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.gap_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.finite_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q11.moscariello_question_11' depends on axioms: [propext, Classical.choice, Quot.sound]

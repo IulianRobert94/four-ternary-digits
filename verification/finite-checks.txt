@@ -1,0 +1,4 @@
+169 exact Pade expansions and adjacent determinants passed.
+11104 expansions of the prime-base families passed.
+79040 distinct candidates with highest position at most 40.
+Roots in that finite range: 7 14 16 17 26 35 47 68 350 3788

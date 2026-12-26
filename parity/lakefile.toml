@@ -1,0 +1,13 @@
+name = "ternarySquares"
+version = "1.0.0"
+srcDir = "verified"
+defaultTargets = ["Ternary", "Polynomial", "Labels"]
+
+[[lean_lib]]
+name = "Ternary"
+
+[[lean_lib]]
+name = "Polynomial"
+
+[[lean_lib]]
+name = "Labels"
